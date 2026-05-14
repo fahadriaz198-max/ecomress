@@ -88,7 +88,7 @@ function Navbar() {
               ]
             : []),
           { to: "/dashboard", label: "Dashboard" },
-          ...(authUser ? [{ to: "/profile", label: "Profile" }] : []),
+          { to: "/profile", label: "Profile" },
           { to: "/reviews", label: "Reviews" },
           { to: "/about", label: "About" },
           { to: "/contact", label: "Contact" },

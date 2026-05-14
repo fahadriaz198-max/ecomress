@@ -4,35 +4,13 @@ import Navbar from "../../components/Navbar/page";
 import Footer from "../../components/Footer/page";
 
 function Profile() {
-  const [user, setUser] = useState<any>(null);
-
-  useEffect(() => {
-    const savedUser = localStorage.getItem("authUser");
-    if (savedUser) {
-      setUser(JSON.parse(savedUser));
-    }
-  }, []);
-
-  if (!user) {
-    return (
-      <div className="flex flex-col min-h-screen bg-white dark:bg-gray-900 text-[#222] dark:text-white font-[Outfit,sans-serif] transition-colors duration-300">
-        <Navbar />
-        <main className="flex-1 px-[5%] py-20 flex flex-col items-center justify-center text-center">
-          <h1 className="font-['Playfair_Display',serif] text-4xl mb-4">Please Log In</h1>
-          <p className="text-gray-500 dark:text-gray-400 mb-8 max-w-md">
-            You must be logged in to view your profile and account settings.
-          </p>
-          <Link
-            to="/login"
-            className="bg-[#2c2c2c] hover:bg-[#d4af37] dark:bg-[#d4af37] dark:hover:bg-[#c79624] text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-300 shadow-md"
-          >
-            Go to Login
-          </Link>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+  const user = {
+    name: "Jane Doe",
+    email: "jane.doe@example.com",
+    profilePic: "https://i.pravatar.cc/150?img=47",
+    joinDate: "January 2026",
+    orders: 1
+  };
 
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-gray-900 text-[#222] dark:text-white font-[Outfit,sans-serif] transition-colors duration-300">
